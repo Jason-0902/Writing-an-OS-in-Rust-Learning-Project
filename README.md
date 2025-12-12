@@ -82,7 +82,7 @@ areas using Rust.
 ## References
 
 - *Writing an OS in Rust* — Philipp Oppermann  
-  https://os.phil-opp.com/
+  [https://os.phil-opp.com/](https://github.com/phil-opp/blog_os)
 
 ---
 

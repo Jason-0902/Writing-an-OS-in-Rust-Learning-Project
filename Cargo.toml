@@ -2,11 +2,12 @@
 name = "blog_os"
 version = "0.1.0"
 edition = "2024"
+authors = ["Jason <jasons.tud48@gmail.com>"]
 
-[dependencies]
-
+# `cargo build` 時需要的設置
 [profile.dev]
-panic = "abort"
+panic = "abort" # 停用 panic 時堆疊回溯
 
+# `cargo build --release` 時需要的設置
 [profile.release]
-panic = "abort"
+panic = "abort" # 停用 panic 時堆疊回溯

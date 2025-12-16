@@ -1,23 +1,38 @@
-#![no_std] // 不連結標準函式庫
-#![no_main] // 停用 Rust 層級的入口點
+// src/main.rs
+
+#![no_std] // don't link the Rust standard library
+#![no_main] // disable all Rust-level entry points
+mod vga_buffer;
 
 use core::panic::PanicInfo;
 
-#[unsafe(no_mangle)] // 不修飾函式名稱
+//static HELLO: &[u8] = b"Hello World!";
+
+/*
+#[unsafe(no_mangle)]
 pub extern "C" fn _start() -> ! {
-    // 因為連結器預設會尋找 `_start` 函式名稱
-    // 所以這個函式就是入口點
+    let vga_buffer = 0xb8000 as *mut u8;
+
+    for (i, &byte) in HELLO.iter().enumerate() {
+        unsafe {
+            *vga_buffer.offset(i as isize * 2) = byte;
+            *vga_buffer.offset(i as isize * 2 + 1) = 0xb;
+        } // end unsafe
+    } // end for
+
+    loop{}
+} // end pub
+*/
+
+#[unsafe(no_mangle)]
+pub extern "C" fn _start() -> ! {
+    vga_buffer::print_something();
+
     loop {}
 }
 
-/// 此函式會在 panic 時呼叫
+/// This function is called on panic.
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
     loop {}
-}
-
-#[unsage(no_mangle)]
-pub extern "C" fn main() -> ! {
-    // entry point
-    loop {}
-}
+} // end panic()

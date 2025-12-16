@@ -4,10 +4,12 @@ version = "0.1.0"
 edition = "2024"
 authors = ["Jason <jasons.tud48@gmail.com>"]
 
-# `cargo build` 時需要的設置
-[profile.dev]
-panic = "abort" # 停用 panic 時堆疊回溯
 
-# `cargo build --release` 時需要的設置
+[dependencies]
+bootloader = "0.9"
+
+[profile.dev]
+panic = "abort"
+
 [profile.release]
-panic = "abort" # 停用 panic 時堆疊回溯
+panic = "abort" 
